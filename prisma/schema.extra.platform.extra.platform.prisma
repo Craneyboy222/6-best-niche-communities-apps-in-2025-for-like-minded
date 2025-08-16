@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  username    String   @unique
+  email       String   @unique
+  passwordHash String
+  profileInfo String?
+  createdAt   DateTime @default(now())
+  posts       Post[]
+  comments    Comment[]
+  votes       Vote[]
+  messagesSent    Message[] @relation("SenderMessages")
+  messagesReceived Message[] @relation("ReceiverMessages")
+  notifications   Notification[]
+}
+
+model Community {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String
+  createdBy   User     @relation(fields: [createdById], references: [id])
+  createdById Int
+  createdAt   DateTime @default(now())
+  posts       Post[]
+}
+
+model Post {
+  id          Int      @id @default(autoincrement())
+  community   Community @relation(fields: [communityId], references: [id])
+  communityId Int
+  author      User     @relation(fields: [authorId], references: [id])
+  authorId    Int
+  title       String
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  comments    Comment[]
+  votes       Vote[]
+}
+
+model Comment {
+  id          Int      @id @default(autoincrement())
+  post        Post     @relation(fields: [postId], references: [id])
+  postId      Int
+  author      User     @relation(fields: [authorId], references: [id])
+  authorId    Int
+  content     String
+  createdAt   DateTime @default(now())
+}
+
+model Vote {
+  id       Int    @id @default(autoincrement())
+  user     User   @relation(fields: [userId], references: [id])
+  userId   Int
+  post     Post   @relation(fields: [postId], references: [id])
+  postId   Int
+  voteType Int
+}
+
+model Message {
+  id          Int      @id @default(autoincrement())
+  sender      User     @relation("SenderMessages", fields: [senderId], references: [id])
+  senderId    Int
+  receiver    User     @relation("ReceiverMessages", fields: [receiverId], references: [id])
+  receiverId  Int
+  content     String
+  sentAt      DateTime @default(now())
+}
+
+model Notification {
+  id          Int      @id @default(autoincrement())
+  user        User     @relation(fields: [userId], references: [id])
+  userId      Int
+  type        String
+  content     String
+  createdAt   DateTime @default(now())
+}
+
+// Indexes
+@@index([username], name: "username_idx")
+@@index([email], name: "email_idx")

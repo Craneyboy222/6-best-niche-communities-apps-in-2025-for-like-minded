@@ -1,0 +1,45 @@
+load_balancer:
+  type: 'application'
+  listeners:
+    - protocol: 'HTTP'
+      port: 80
+  targets:
+    - 80: 'web-app-server'
+  health_check:
+    path: '/health'
+    interval: 30
+    timeout: 5
+    healthy_threshold: 2
+    unhealthy_threshold: 2
+
+auto_scaling:
+  min_size: 2
+  max_size: 10
+  desired_capacity: 5
+  scaling_policies:
+    - policy_name: 'scale-out'
+      adjustment_type: 'ChangeInCapacity'
+      scaling_adjustment: 1
+      cooldown: 300
+    - policy_name: 'scale-in'
+      adjustment_type: 'ChangeInCapacity'
+      scaling_adjustment: -1
+      cooldown: 300
+
+db_connection_pooling:
+  max_connections: 20
+  min_connections: 5
+  max_idle_time: 30000
+
+cdn:
+  provider: 'aws-cloudfront'
+  distribution:
+    origins:
+      - domain_name: 'example.com'
+        origin_path: '/static'
+    default_cache_behavior:
+      target_origin_id: 'example-com'
+      viewer_protocol_policy: 'redirect-to-https'
+      allowed_methods: ['GET', 'HEAD']
+      cached_methods: ['GET', 'HEAD']
+      compress: true

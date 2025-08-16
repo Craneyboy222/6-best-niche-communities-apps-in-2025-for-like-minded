@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-app-green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprise-app-green
+  template:
+    metadata:
+      labels:
+        app: enterprise-app-green
+    spec:
+      containers:
+      - name: frontend
+        image: frontend-image:green
+        ports:
+        - containerPort: 80
+      - name: backend
+        image: backend-image:green
+        ports:
+        - containerPort: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-app-blue
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprise-app-blue
+  template:
+    metadata:
+      labels:
+        app: enterprise-app-blue
+    spec:
+      containers:
+      - name: frontend
+        image: frontend-image:blue
+        ports:
+        - containerPort: 80
+      - name: backend
+        image: backend-image:blue
+        ports:
+        - containerPort: 3000

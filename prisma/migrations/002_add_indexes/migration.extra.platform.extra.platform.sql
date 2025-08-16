@@ -1,0 +1,12 @@
+CREATE INDEX idx_users_username ON Users(username);
+CREATE INDEX idx_users_email ON Users(email);
+CREATE INDEX idx_communities_name ON Communities(name);
+CREATE INDEX idx_posts_communityId ON Posts(communityId);
+CREATE INDEX idx_posts_authorId ON Posts(authorId);
+CREATE INDEX idx_comments_postId ON Comments(postId);
+CREATE INDEX idx_comments_authorId ON Comments(authorId);
+CREATE INDEX idx_votes_userId ON Votes(userId);
+CREATE INDEX idx_votes_postId ON Votes(postId);
+CREATE INDEX idx_messages_senderId ON Messages(senderId);
+CREATE INDEX idx_messages_receiverId ON Messages(receiverId);
+CREATE INDEX idx_notifications_userId ON Notifications(userId);

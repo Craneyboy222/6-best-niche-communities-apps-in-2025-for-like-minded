@@ -1,0 +1,16 @@
+name: Security Scans
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Run Security Scan
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: user/frontend-image

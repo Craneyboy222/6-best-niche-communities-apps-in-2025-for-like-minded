@@ -1,0 +1,11 @@
+import { Request, Response, NextFunction } from 'express';
+import cors from 'cors';
+
+export const corsOptions = {
+  origin: 'https://yourdomain.com',
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  credentials: true
+};
+
+export const corsMiddleware = cors(corsOptions);
